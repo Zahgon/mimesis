@@ -38,19 +38,10 @@ class Person(BaseDataProvider):
         datafile = f"{name}.json"
 
     def _validate_birth_year_params(self, min_year: int, max_year: int) -> None:
-        if min_year > max_year:
-            raise ValueError("min_year must be less than or equal to max_year")
-
-        if min_year < 1900:
-            raise ValueError("min_year must be greater than or equal to 1900")
-
-        if max_year > datetime.now().year:
-            raise ValueError(
-                "The max_year must be less than or equal to the current year"
-            )
+        pass
 
     def _is_leap_year(self, year: int) -> bool:
-        return (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
+        pass
 
     def birthdate(self, min_year: int = 1980, max_year: int = 2023) -> Date:
         """Generates a random birthdate as a :py:class:`datetime.date` object.
@@ -59,29 +50,7 @@ class Person(BaseDataProvider):
         :param max_year: Minimum birth year.
         :return: Random date object.
         """
-        self._validate_birth_year_params(min_year, max_year)
-        year = self.random.randint(min_year, max_year)
-        feb_days = 29 if self._is_leap_year(year) else 28
-
-        month_days_map = {
-            1: 31,
-            2: feb_days,
-            3: 31,
-            4: 30,
-            5: 31,
-            6: 30,
-            7: 31,
-            8: 31,
-            9: 30,
-            10: 31,
-            11: 30,
-            12: 31,
-        }
-
-        month = self.random.randint(1, 12)
-        max_day = month_days_map[month]
-        day = self.random.randint(1, max_day)
-        return date(year=year, month=month, day=day)
+        pass
 
     def name(self, gender: Gender | None = None) -> str:
         """Generates a random name.
@@ -142,19 +111,7 @@ class Person(BaseDataProvider):
         :param gender: Gender's enum object.
         :return: Patronymic name.
         """
-        gender = self.validate_enum(gender, Gender)
-        patronymics: list[str] = self._extract(
-            keys=[
-                "patronymic",
-                f"{gender}",
-            ],
-            default=[],
-        )
-
-        if not patronymics:
-            return None
-
-        return self.random.choice(patronymics)
+        pass
 
     def title(
         self,
@@ -174,11 +131,7 @@ class Person(BaseDataProvider):
         :Example:
             PhD.
         """
-        gender_key = self.validate_enum(gender, Gender)
-        title_key = self.validate_enum(title_type, TitleType)
-
-        titles: list[str] = self._extract(["title", gender_key, title_key])
-        return self.random.choice(titles)
+        pass
 
     def full_name(
         self,
@@ -317,7 +270,7 @@ class Person(BaseDataProvider):
         :Example:
             ♂
         """
-        return self.random.choice(GENDER_SYMBOLS)
+        pass
 
     def gender_code(self) -> int:
         """Generate a random ISO/IEC 5218 gender code.
@@ -332,7 +285,7 @@ class Person(BaseDataProvider):
 
         :return:
         """
-        return self.random.choice(GENDER_CODES)
+        pass
 
     def gender(self) -> str:
         """Generates a random gender title.
@@ -340,15 +293,14 @@ class Person(BaseDataProvider):
         :Example:
             Male
         """
-        genders: list[str] = self._extract(["gender"])
-        return self.random.choice(genders)
+        pass
 
     def sex(self) -> str:
         """An alias for method :meth:`~.gender`.
 
         :return: Sex.
         """
-        return self.gender()
+        pass
 
     def height(self, minimum: float = 1.5, maximum: float = 2.0) -> str:
         """Generates a random height in meters.
@@ -360,8 +312,7 @@ class Person(BaseDataProvider):
         :Example:
             1.85.
         """
-        h = self.random.uniform(minimum, maximum)
-        return f"{h:0.2f}"
+        pass
 
     def weight(self, minimum: int = 38, maximum: int = 90) -> int:
         """Generates a random weight in Kg.
@@ -373,7 +324,7 @@ class Person(BaseDataProvider):
         :Example:
             48.
         """
-        return self.random.randint(minimum, maximum)
+        pass
 
     def blood_type(self) -> str:
         """Generates a random blood type.
@@ -383,7 +334,7 @@ class Person(BaseDataProvider):
         :Example:
             A+
         """
-        return self.random.choice(BLOOD_GROUPS)
+        pass
 
     def occupation(self) -> str:
         """Generates a random job.
@@ -393,8 +344,7 @@ class Person(BaseDataProvider):
         :Example:
             Programmer.
         """
-        jobs: list[str] = self._extract(["occupation"])
-        return self.random.choice(jobs)
+        pass
 
     def political_views(self) -> str:
         """Get a random political views.
@@ -404,8 +354,7 @@ class Person(BaseDataProvider):
         :Example:
             Liberal.
         """
-        views: list[str] = self._extract(["political_views"])
-        return self.random.choice(views)
+        pass
 
     def worldview(self) -> str:
         """Generates a random worldview.
@@ -415,8 +364,7 @@ class Person(BaseDataProvider):
         :Example:
             Pantheism.
         """
-        views: list[str] = self._extract(["worldview"])
-        return self.random.choice(views)
+        pass
 
     def views_on(self) -> str:
         """Get a random views on.
@@ -426,8 +374,7 @@ class Person(BaseDataProvider):
         :Example:
             Negative.
         """
-        views: list[str] = self._extract(["views_on"])
-        return self.random.choice(views)
+        pass
 
     def nationality(self, gender: Gender | None = None) -> str:
         """Generates a random nationality.
@@ -438,14 +385,7 @@ class Person(BaseDataProvider):
         :Example:
             Russian
         """
-        nationalities: list[str] = self._extract(["nationality"])
-
-        # Separated by gender
-        if isinstance(nationalities, dict):
-            key = self.validate_enum(gender, Gender)
-            nationalities = nationalities[key]
-
-        return self.random.choice(nationalities)
+        pass
 
     def university(self) -> str:
         """Generates a random university name.
@@ -455,8 +395,7 @@ class Person(BaseDataProvider):
         :Example:
             MIT.
         """
-        universities: list[str] = self._extract(["university"])
-        return self.random.choice(universities)
+        pass
 
     def academic_degree(self) -> str:
         """Generates a random academic degree.
@@ -466,8 +405,7 @@ class Person(BaseDataProvider):
         :Example:
             Bachelor.
         """
-        degrees: list[str] = self._extract(["academic_degree"])
-        return self.random.choice(degrees)
+        pass
 
     def language(self) -> str:
         """Generates a random language name.
@@ -477,8 +415,7 @@ class Person(BaseDataProvider):
         :Example:
             Irish.
         """
-        languages: list[str] = self._extract(["language"])
-        return self.random.choice(languages)
+        pass
 
     def phone_number(
         self,
@@ -510,7 +447,7 @@ class Person(BaseDataProvider):
 
     def telephone(self, *args: t.Any, **kwargs: t.Any) -> str:
         """An alias for :meth:`~.phone_number`."""
-        return self.phone_number(*args, **kwargs)
+        pass
 
     def identifier(self, mask: str = "##-##/##") -> str:
         """Generates a random identifier by mask.
@@ -526,4 +463,4 @@ class Person(BaseDataProvider):
         :Example:
             07-97/04
         """
-        return self.random.generate_string_by_mask(mask=mask)
+        pass

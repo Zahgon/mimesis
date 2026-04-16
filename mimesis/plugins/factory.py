@@ -57,19 +57,7 @@ class FactoryField(declarations.BaseDeclaration):
         :param step: (factory.builder.BuildStep): The object holding the current build step.
         :param extra: Extra call-time added kwargs that would be passed to ``Field``.
         """
-        kwargs: dict[str, Any] = {}
-        kwargs.update(self.kwargs)
-        kwargs.update(extra or {})
-
-        field_handlers = step.builder.factory_meta.declarations.get(
-            "field_handlers", []
-        )
-
-        _field = self._get_cached_instance(
-            locale=self.locale,
-            field_handlers=field_handlers,
-        )
-        return _field(self.field, **kwargs)
+        pass
 
     @classmethod
     @contextmanager
@@ -79,10 +67,7 @@ class FactoryField(declarations.BaseDeclaration):
 
         Remember that implicit locales would not be overridden.
         """
-        old_locale = cls._default_locale
-        cls._default_locale = locale
-        yield
-        cls._default_locale = old_locale
+        pass
 
     @classmethod
     def _get_cached_instance(
@@ -96,26 +81,7 @@ class FactoryField(declarations.BaseDeclaration):
         :param field_handlers: custom field handlers.
         :return: cached instance of Field.
         """
-        if locale is None:
-            locale = cls._default_locale
-
-        field_names = "-".join(
-            sorted(
-                dict(field_handlers if field_handlers else []).keys(),
-            )
-        )
-
-        key = f"{locale}{field_names}"
-
-        if key not in cls._cached_instances:
-            field = Field(locale)
-
-            if field_handlers:
-                field.register_handlers(field_handlers)
-
-            cls._cached_instances[key] = field
-
-        return cls._cached_instances[key]
+        pass
 
 
 # An alias

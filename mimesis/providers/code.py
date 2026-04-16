@@ -29,7 +29,7 @@ class Code(BaseProvider):
 
         :return: Locale code.
         """
-        return self.random.choice(LOCALE_CODES)
+        pass
 
     def issn(self, mask: str = "####-####") -> str:
         """Generates a random ISSN.
@@ -37,7 +37,7 @@ class Code(BaseProvider):
         :param mask: Mask of ISSN.
         :return: ISSN.
         """
-        return self.random.generate_string_by_mask(mask=mask)
+        pass
 
     def isbn(
         self, fmt: ISBNFormat | None = None, locale: Locale = Locale.DEFAULT
@@ -78,9 +78,7 @@ class Code(BaseProvider):
 
         :return: IMEI.
         """
-        num = self.random.choice(IMEI_TACS)
-        num += str(self.random.randint(100000, 999999))
-        return num + luhn_checksum(num)
+        pass
 
     def pin(self, mask: str = "####") -> str:
         """Generates a random PIN code.
@@ -88,4 +86,4 @@ class Code(BaseProvider):
         :param mask: Mask of pin code.
         :return: PIN code.
         """
-        return self.random.generate_string_by_mask(mask=mask)
+        pass

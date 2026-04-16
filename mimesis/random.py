@@ -48,7 +48,7 @@ class Random(random_module.Random):
         :param length: Max value.
         :return: Single string.
         """
-        return "".join(self.choices(str_seq, k=length))
+        pass
 
     def generate_string_by_mask(
         self,
@@ -96,7 +96,7 @@ class Random(random_module.Random):
 
     def randbytes(self, n: int = 16) -> bytes:
         """Generate n random bytes."""
-        return self.getrandbits(n * 8).to_bytes(n, "little")
+        pass
 
     def weighted_choice(self, choices: dict[t.Any, float]) -> t.Any:
         """Returns a random element according to the specified weights.
@@ -105,12 +105,7 @@ class Random(random_module.Random):
         :raises ValueError: If choices are empty.
         :return: Random key from dictionary.
         """
-        if not choices:
-            raise ValueError("Choices cannot be empty.")
-
-        population = list(choices.keys())
-        weights = list(choices.values())
-        return self.choices(population, weights=weights, k=1)[0]
+        pass
 
     def choice_enum_item(self, enum: t.Any) -> t.Any:
         """Get random value of enum object.

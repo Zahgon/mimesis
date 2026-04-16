@@ -52,25 +52,7 @@ def romanize(locale: Locale) -> Callable[[str], str]:
     :param locale: Locale.
     :return: A closure that takes a string and returns a romanized string.
     """
-    locale = validate_locale(locale)
-
-    if locale not in (Locale.RU, Locale.UK, Locale.KK):
-        raise ValueError(f"Romanization is not available for: {locale}")
-
-    table = str.maketrans({**ROMANIZATION_DICT[locale.value], **COMMON_LETTERS})
-
-    def key(v: str) -> str:
-        """Romanize a given string in the specified locale.
-
-        :param v: Cyrillic string.
-        :return: Romanized string.
-        """
-        if not isinstance(v, str):
-            raise TypeError(f"romanize() requires a string, got {type(v).__name__}")
-
-        return v.translate(table)
-
-    return key
+    pass
 
 
 def maybe(value: Any, probability: float = 0.5) -> Callable[[Any, Random], Any]:
@@ -83,18 +65,7 @@ def maybe(value: Any, probability: float = 0.5) -> Callable[[Any, Random], Any]:
     :param probability: The probability of returning **value**.
     :return: A closure that takes two arguments.
     """
-
-    def key(result: Any, random: Random) -> Any:
-        if 0 < probability <= 1:
-            value_weight = 1 - probability
-            (result,) = random.choices(
-                population=[result, value],
-                weights=[value_weight, probability],
-                k=1,
-            )
-        return result
-
-    return key
+    pass
 
 
 def wrap(before: str = "<", after: str = ">") -> Callable[[str], str]:
@@ -109,13 +80,7 @@ def wrap(before: str = "<", after: str = ">") -> Callable[[str], str]:
     :return: A closure that wraps a string.
     :raises TypeError: If the result is not a string.
     """
-
-    def key(v: str) -> str:
-        if not isinstance(v, str):
-            raise TypeError(f"wrap() requires a string, got {type(v).__name__}")
-        return f"{before}{v}{after}"
-
-    return key
+    pass
 
 
 def reverse(value: str) -> str:
@@ -130,9 +95,7 @@ def reverse(value: str) -> str:
         'ebircsed'
 
     """
-    if not isinstance(value, str):
-        raise TypeError(f"reverse() requires a string, got {type(value).__name__}")
-    return value[::-1]
+    pass
 
 
 def slugify(value: str) -> str:
@@ -146,12 +109,7 @@ def slugify(value: str) -> str:
     :return: URL-friendly slug.
     :raises TypeError: If result is not a string.
     """
-    if not isinstance(value, str):
-        raise TypeError(f"slugify() requires a string, got {type(value).__name__}")
-    value = value.lower()
-    value = re.sub(r"[^\w\s-]", "", value)
-    value = re.sub(r"[-\s]+", "-", value)
-    return value.strip("-")
+    pass
 
 
 def snake_case(value: str) -> str:
@@ -165,11 +123,7 @@ def snake_case(value: str) -> str:
     :return: snake_case string.
     :raises TypeError: If result is not a string.
     """
-    if not isinstance(value, str):
-        raise TypeError(f"snake_case() requires a string, got {type(value).__name__}")
-    value = value.strip().replace(" ", "_")
-    value = re.sub(r"[^\w_]", "", value)
-    return value.lower()
+    pass
 
 
 def camel_case(value: str) -> str:
@@ -183,14 +137,7 @@ def camel_case(value: str) -> str:
     :return: camelCase string.
     :raises TypeError: If result is not a string.
     """
-    if not isinstance(value, str):
-        raise TypeError(f"camel_case() requires a string, got {type(value).__name__}")
-
-    words = value.split()
-    if not words:
-        return ""
-
-    return words[0].lower() + "".join(w.capitalize() for w in words[1:])
+    pass
 
 
 def kebab_case(value: str) -> str:
@@ -200,7 +147,7 @@ def kebab_case(value: str) -> str:
     :return: kebab-case string.
     :raises TypeError: If result is not a string.
     """
-    return slugify(value)
+    pass
 
 
 def truncate(max_length: int, suffix: str = "...") -> Callable[[str], str]:
@@ -216,19 +163,7 @@ def truncate(max_length: int, suffix: str = "...") -> Callable[[str], str]:
     :raises TypeError: If result is not a string.
     :raises ValueError: If max_length is not positive.
     """
-    if max_length <= 0:
-        raise ValueError(f"max_length must be positive, got {max_length}")
-
-    def key(result: str) -> str:
-        if not isinstance(result, str):
-            raise TypeError(
-                f"truncate() requires a string, got {type(result).__name__}"
-            )
-        if len(result) <= max_length:
-            return result
-        return result[: max_length - len(suffix)] + suffix
-
-    return key
+    pass
 
 
 def remove_whitespace(value: str) -> str:
@@ -238,11 +173,7 @@ def remove_whitespace(value: str) -> str:
     :return: String with all whitespace removed.
     :raises TypeError: If result is not a string.
     """
-    if not isinstance(value, str):
-        raise TypeError(
-            f"remove_whitespace() requires a string, got {type(value).__name__}"
-        )
-    return "".join(value.split())
+    pass
 
 
 def prefix(text: str) -> Callable[[str], str]:
@@ -256,13 +187,7 @@ def prefix(text: str) -> Callable[[str], str]:
     :return: A closure that adds a prefix.
     :raises TypeError: If result is not a string.
     """
-
-    def key(v: str) -> str:
-        if not isinstance(v, str):
-            raise TypeError(f"prefix() requires a string, got {type(v).__name__}")
-        return f"{text}{v}"
-
-    return key
+    pass
 
 
 def suffix(text: str) -> Callable[[str], str]:
@@ -276,13 +201,7 @@ def suffix(text: str) -> Callable[[str], str]:
     :return: A closure that adds a suffix.
     :raises TypeError: If result is not a string.
     """
-
-    def key(v: str) -> str:
-        if not isinstance(v, str):
-            raise TypeError(f"suffix() requires a string, got {type(v).__name__}")
-        return f"{v}{text}"
-
-    return key
+    pass
 
 
 def hash_with(algorithm: str = "sha256") -> Callable[[str], str]:
@@ -299,17 +218,7 @@ def hash_with(algorithm: str = "sha256") -> Callable[[str], str]:
     :raises ValueError: If algorithm is not supported.
     :raises TypeError: If result is not a string.
     """
-    if algorithm not in hashlib.algorithms_available:
-        raise ValueError(f"Unsupported hash algorithm: {algorithm}")
-
-    def key(v: str) -> str:
-        if not isinstance(v, str):
-            raise TypeError(f"hash_with() requires a string, got {type(v).__name__}")
-        hash_func = hashlib.new(algorithm)
-        hash_func.update(v.encode())
-        return hash_func.hexdigest()
-
-    return key
+    pass
 
 
 def base64_encode(value: str) -> str:
@@ -324,11 +233,7 @@ def base64_encode(value: str) -> str:
         'cHJlcGFyZWQ='
 
     """
-    if not isinstance(value, str):
-        raise TypeError(
-            f"base64_encode() requires a string, got {type(value).__name__}"
-        )
-    return base64.b64encode(value.encode()).decode()
+    pass
 
 
 def urlsafe_base64_encode(value: str) -> str:
@@ -342,11 +247,7 @@ def urlsafe_base64_encode(value: str) -> str:
         >>> field('word', key=urlsafe_base64_encode)
         'YXBwZWFscw=='
     """
-    if not isinstance(value, str):
-        raise TypeError(
-            f"urlsafe_base64_encode() requires a string, got {type(value).__name__}"
-        )
-    return base64.urlsafe_b64encode(value.encode()).decode()
+    pass
 
 
 def redact(replacement: str = "[REDACTED]") -> Callable[[Any], str]:
@@ -359,11 +260,7 @@ def redact(replacement: str = "[REDACTED]") -> Callable[[Any], str]:
     :param replacement: Replacement text.
     :return: A closure that returns the replacement text.
     """
-
-    def key(_: Any) -> str:
-        return replacement
-
-    return key
+    pass
 
 
 def join(sep: str = ", ") -> Callable[[list[Any]], str]:
@@ -402,15 +299,7 @@ def apply_if(
     :param otherwise: Optional transform to apply if condition is False.
     :return: A closure that conditionally transforms the result.
     """
-
-    def key(v: Any) -> Any:
-        if condition(v):
-            return transform(v)
-        elif otherwise:
-            return otherwise(v)
-        return v
-
-    return key
+    pass
 
 
 KeyFunc = Callable[[Any], Any] | Callable[[Any, Random | None], Any]
@@ -426,13 +315,4 @@ def pipe(*functions: KeyFunc) -> KeyFunc:
     :param functions: Key functions to pipe together.
     :return: A closure that applies all functions in sequence.
     """
-
-    def key(result: Any, random: Random | None = None) -> Any:
-        for func in functions:
-            try:
-                result = func(result, random)  # type: ignore[call-arg]
-            except TypeError:
-                result = func(result)  # type: ignore[call-arg]
-        return result
-
-    return key
+    pass

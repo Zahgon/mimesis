@@ -25,15 +25,14 @@ class Cryptographic(BaseProvider):
 
         :return: UUID4 object.
         """
-        rand_bits = self.random.getrandbits(128)
-        return UUID(int=rand_bits, version=4)
+        pass
 
     def uuid(self) -> str:
         """Generates UUID4 string.
 
         :return: UUID4 as string.
         """
-        return str(self.uuid_object())
+        pass
 
     def hash(self, algorithm: Algorithm | None = None) -> str:  # noqa: A003
         """Generates random hash.
@@ -45,12 +44,7 @@ class Cryptographic(BaseProvider):
         :return: Hash.
         :raises NonEnumerableError: When algorithm is unsupported.
         """
-        key = self.validate_enum(algorithm, Algorithm)
-        func = getattr(hashlib, key)
-        value = func(self.uuid().encode())
-        if key in ("shake_128", "shake_256"):
-            return str(value.hexdigest(32))
-        return str(value.hexdigest())
+        pass
 
     def token_bytes(self, entropy: int = 32) -> bytes:
         """Generates byte string containing ``entropy`` bytes.
@@ -61,7 +55,7 @@ class Cryptographic(BaseProvider):
         :param entropy: Number of bytes (default: 32).
         :return: Random bytes.
         """
-        return bytes([self.random.randint(0, 255) for _ in range(entropy)])
+        pass
 
     def token_hex(self, entropy: int = 32) -> str:
         """Generates a random text string, in hexadecimal.
@@ -73,7 +67,7 @@ class Cryptographic(BaseProvider):
         :param entropy: Number of bytes (default: 32).
         :return: Token.
         """
-        return self.token_bytes(entropy).hex()
+        pass
 
     def token_urlsafe(self, entropy: int = 32) -> str:
         """Generates a random URL-safe text string, in Base64 encoding.
@@ -84,17 +78,14 @@ class Cryptographic(BaseProvider):
         :param entropy: Number of bytes (default: 32).
         :return: URL-safe token.
         """
-        token = self.token_bytes(entropy)
-        return urlsafe_b64encode(token).rstrip(b"=").decode()
+        pass
 
     def mnemonic_phrase(self) -> str:
         """Generates BIP-39 looking mnemonic phrase.
 
         :return: Mnemonic phrase.
         """
-        length = self.random.choice([12, 24])
-        phrases = self.random.choices(WORDLIST, k=length)
-        return " ".join(phrases)
+        pass
 
     def jwt(
         self, payload: dict[str, t.Any] | None = None, algorithm: str = "HS256"
@@ -115,25 +106,7 @@ class Cryptographic(BaseProvider):
             >>> crypto.jwt(payload={'user_id': 123, 'role': 'admin'})
             'eyJhbGc...'
         """
-        header = {
-            "alg": algorithm,
-            "typ": "JWT",
-        }
-
-        if payload is None:
-            payload = {
-                "sub": self.uuid(),
-                "name": "Test User",
-                "iat": int(time.time()),
-                "exp": int(time.time()) + 3600,
-            }
-
-        header_b64 = urlsafe_b64encode(json.dumps(header).encode()).decode().rstrip("=")
-        payload_b64 = (
-            urlsafe_b64encode(json.dumps(payload).encode()).decode().rstrip("=")
-        )
-        signature = urlsafe_b64encode(self.token_bytes(32)).decode().rstrip("=")
-        return f"{header_b64}.{payload_b64}.{signature}"
+        pass
 
     def api_key(self, prefix: str = "", length: int = 32, fmt: str = "hex") -> str:
         """Generate API key.
@@ -155,14 +128,7 @@ class Cryptographic(BaseProvider):
             >>> crypto.api_key(prefix='pk_', format='base64')
             'pk_dGVzdGluZ3Rlc3Rpbmc'
         """
-        if fmt == "hex":
-            key = self.token_hex(length // 2)
-        elif fmt == "base64":
-            key = self.token_urlsafe(length)[:length]
-        else:
-            raise ValueError(f"Unknown format: {fmt}. Use 'hex' or 'base64'.")
-
-        return f"{prefix}{key}" if prefix else key
+        pass
 
     def certificate_fingerprint(self, algorithm: str = "sha256") -> str:
         """Generate certificate fingerprint.
@@ -180,11 +146,4 @@ class Cryptographic(BaseProvider):
             >>> crypto.certificate_fingerprint(algorithm='sha1')
             'A3:D2:F5:E8:B9:C1:D4:E7:F0:A2:B5:C8:D1:E4:F7:A0:B1:C2:D3:E4'
         """
-        if algorithm == "sha256":
-            hex_str = self.token_hex(32)
-        elif algorithm == "sha1":
-            hex_str = self.token_hex(20)
-        else:
-            raise ValueError(f"Unknown algorithm: {algorithm}. Use 'sha256' or 'sha1'.")
-
-        return ":".join(hex_str[i : i + 2] for i in range(0, len(hex_str), 2)).upper()
+        pass

@@ -42,7 +42,7 @@ class Payment(BaseProvider):
         :Example:
             7452
         """
-        return f"{self.random.randint(1, 9999):04d}"
+        pass
 
     def paypal(self) -> str:
         """Generates a random PayPal account.
@@ -52,7 +52,7 @@ class Payment(BaseProvider):
         :Example:
             wolf235@gmail.com
         """
-        return self._person.email()
+        pass
 
     def bitcoin_address(self) -> str:
         """Generates a random bitcoin address.
@@ -65,9 +65,7 @@ class Payment(BaseProvider):
         :Example:
             3EktnHQD7RiAE6uzMj2ZifT9YgRrkSgzQX
         """
-        type_ = self.random.choice(["1", "3"])
-        characters = string.ascii_letters + string.digits
-        return type_ + "".join(self.random.choices(characters, k=33))
+        pass
 
     def ethereum_address(self) -> str:
         """Generates a random Ethereum address.
@@ -80,9 +78,7 @@ class Payment(BaseProvider):
         :Example:
             0xe8ece9e6ff7dba52d4c07d37418036a89af9698d
         """
-        bits = self.random.getrandbits(160)
-        address = bits.to_bytes(20, byteorder="big")
-        return "0x" + address.hex()
+        pass
 
     def credit_card_network(self) -> str:
         """Generates a random credit card network.
@@ -92,7 +88,7 @@ class Payment(BaseProvider):
         :Example:
             MasterCard
         """
-        return self.random.choice(CREDIT_CARD_NETWORKS)
+        pass
 
     def credit_card_number(self, card_type: CardType | None = None) -> str:
         """Generates a random credit card number.
@@ -170,9 +166,4 @@ class Payment(BaseProvider):
         :type gender: Gender enum.
         :return:
         """
-        owner = {
-            "credit_card": self.credit_card_number(),
-            "expiration_date": self.credit_card_expiration_date(),
-            "owner": self._person.full_name(gender=gender).upper(),
-        }
-        return owner
+        pass

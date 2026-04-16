@@ -64,7 +64,7 @@ class BaseField:
 
         :param seed: Seed for random.
         """
-        self._generic.reseed(seed)
+        pass
 
     def get_random_instance(self) -> Random:
         """Get a random object from Generic.
@@ -215,23 +215,7 @@ class BaseField:
         :param field_name: Name of the field.
         :param field_handler: Callable object.
         """
-
-        if not isinstance(field_name, str):
-            raise TypeError("Field name must be a string.")
-
-        if not field_name.isidentifier():
-            raise FieldNameError(field_name)
-
-        if not callable(field_handler):
-            raise TypeError("Handler must be a callable object.")
-
-        callable_signature = inspect.signature(field_handler)
-
-        if len(callable_signature.parameters) <= 1:
-            raise FieldArityError()
-
-        if field_name not in self._handlers:
-            self._handlers[field_name] = field_handler
+        pass
 
     def handle(
         self, field_name: str | None = None
@@ -247,13 +231,7 @@ class BaseField:
             If not specified, the name of the function is used.
         :return: Decorator.
         """
-
-        def decorator(field_handler: FieldHandler) -> FieldHandler:
-            _field_name = field_name or field_handler.__name__
-            self.register_handler(_field_name, field_handler)
-            return field_handler
-
-        return decorator
+        pass
 
     def register_handlers(self, fields: RegisterableFieldHandlers) -> None:
         """Register the new field handlers.
@@ -261,16 +239,14 @@ class BaseField:
         :param fields: A sequence of sequences with field name and handler.
         :return: None.
         """
-        for name, handler in fields:
-            self.register_handler(name, handler)
+        pass
 
     def unregister_handler(self, field_name: str) -> None:
         """Unregister a field handler.
 
         :param field_name: Name of the field.
         """
-
-        self._handlers.pop(field_name, None)
+        pass
 
     def unregister_handlers(self, field_names: Sequence[str] = ()) -> None:
         """Unregister a field handlers with given names.
@@ -278,16 +254,14 @@ class BaseField:
         :param field_names: Names of the fields.
         :return: None.
         """
-
-        for name in field_names:
-            self.unregister_handler(name)
+        pass
 
     def unregister_all_handlers(self) -> None:
         """Unregister all custom field handlers.
 
         :return: None.
         """
-        self._handlers.clear()
+        pass
 
     def __str__(self) -> str:
         return f"{self.__class__.__name__} <{self._generic.locale}>"
@@ -417,9 +391,7 @@ class SchemaContext:
         :return: Random item or field value.
         :raises ValueError: If builder is not available or schema is not found.
         """
-        if not self.schema_builder:
-            raise ValueError("pick_from() requires SchemaBuilder")
-        return self.schema_builder._pick_from(schema_name, field)
+        pass
 
     def ref(self, schema_name: str) -> list[JSON]:
         """Get all generated items from a schema.
@@ -428,9 +400,7 @@ class SchemaContext:
         :return: List of all items from that schema.
         :raises ValueError: If builder is not available or schema is not found.
         """
-        if not self.schema_builder:
-            raise ValueError("ref() requires SchemaBuilder")
-        return self.schema_builder._get_data(schema_name)
+        pass
 
 
 class Schema:
@@ -477,18 +447,7 @@ class Schema:
         :param ctx: The context object.
         :return: Transformed item.
         """
-        for transformer in self._transformers:
-            sig = inspect.signature(transformer)
-            param_count = len(sig.parameters)
-
-            if param_count == 1:
-                item = transformer(item)
-            elif param_count >= 2:
-                item = transformer(item, ctx)
-            else:
-                item = transformer(item)
-
-        return item
+        pass
 
     def map(self, fn: Callable[..., Any]) -> "Schema":
         """Transform each generated item.
@@ -497,8 +456,7 @@ class Schema:
             Can accept (item) or (item, context).
         :return: Self for chaining.
         """
-        self._transformers.append(fn)
-        return self
+        pass
 
     def with_context(self, **kwargs: Any) -> "Schema":
         """Add custom context data.
@@ -506,8 +464,7 @@ class Schema:
         :param kwargs: Custom context values.
         :return: Self for chaining.
         """
-        self._custom_context.update(kwargs)
-        return self
+        pass
 
     def to_csv(self, file_path: str, **kwargs: Any) -> None:
         """Export a schema as a CSV file.
@@ -515,12 +472,7 @@ class Schema:
         :param file_path: The file path.
         :param kwargs: The keyword arguments for :py:class:`csv.DictWriter` class.
         """
-        data = self.create()
-        with open(file_path, "w", encoding="utf-8", newline="") as fp:
-            fieldnames = list(data[0])
-            dict_writer = csv.DictWriter(fp, fieldnames, **kwargs)
-            dict_writer.writeheader()
-            dict_writer.writerows(data)
+        pass
 
     def to_json(self, file_path: str, **kwargs: Any) -> None:
         """Export a schema as a JSON file.
@@ -528,8 +480,7 @@ class Schema:
         :param file_path: File a path.
         :param kwargs: Extra keyword arguments for :py:func:`json.dump` class.
         """
-        with open(file_path, "w", encoding="utf-8") as fp:
-            json.dump(self.create(), fp, **kwargs)
+        pass
 
     def to_pickle(self, file_path: str, **kwargs: Any) -> None:
         """Export a schema as the pickled representation of the object to the file.
@@ -537,8 +488,7 @@ class Schema:
         :param file_path: The file path.
         :param kwargs: Extra keyword arguments for :py:func:`pickle.dump` class.
         """
-        with open(file_path, "wb") as fp:
-            pickle.dump(self.create(), fp, **kwargs)
+        pass
 
     def _create_item(self, index: int) -> JSON:
         """Create a single item with given index.
@@ -546,15 +496,7 @@ class Schema:
         :param index: The index for the context.
         :return: Generated and transformed item.
         """
-        ctx = SchemaContext(
-            index=index,
-            seed=self.__seed,
-            custom=self._custom_context,
-        )
-
-        result = self.__schema()
-        result = self._apply_transformers(result, ctx)
-        return result
+        pass
 
     def create(self) -> list[JSON]:
         """Creates a list of a fulfilled schemas.
@@ -568,25 +510,14 @@ class Schema:
 
         :return: List of fulfilled schemas.
         """
-        index = 0
-        results: list[JSON] = []
-
-        while len(results) < self.iterations:
-            result = self._create_item(index)
-
-            if result is not None:
-                results.append(result)
-
-            index += 1
-
-        return results
+        pass
 
     def iterator(self) -> "Schema":
         """Return an iterator for the schema.
 
         :return: Iterator object.
         """
-        return iter(self)
+        pass
 
     def __next__(self) -> JSON:
         """Return the next item from the iterator."""
@@ -631,8 +562,7 @@ class SchemaBuilder:
         :param schema: Schema instance.
         :return: The schema for chaining.
         """
-        self._schemas[name] = schema
-        return schema
+        pass
 
     def _pick_from(self, schema_name: str, field: str | None = None) -> Any:
         """Pick random item from generated data.
@@ -641,15 +571,7 @@ class SchemaBuilder:
         :param field: Optional field to extract.
         :return: Random item or field value.
         """
-        if schema_name not in self._data:
-            raise ValueError(f"Schema '{schema_name}' not yet generated")
-
-        items = self._data[schema_name]
-        if not items:
-            raise ValueError(f"Schema '{schema_name}' has no items")
-
-        item = self._random.choice(items)
-        return item[field] if field else item
+        pass
 
     def _get_data(self, schema_name: str) -> list[JSON]:
         """Get all data for a schema.
@@ -657,9 +579,7 @@ class SchemaBuilder:
         :param schema_name: Name of schema.
         :return: List of items.
         """
-        if schema_name not in self._data:
-            raise ValueError(f"Schema '{schema_name}' not yet generated")
-        return self._data[schema_name]
+        pass
 
     def _wrap_transformer(self, orig_fn: Callable[..., JSON]) -> Callable[..., Any]:
         """Wrap a transformer to inject SchemaBuilder context.
@@ -667,21 +587,7 @@ class SchemaBuilder:
         :param orig_fn: Original transformer function.
         :return: Wrapped transformer function.
         """
-
-        def wrapped_transformer(item: JSON, ctx: SchemaContext) -> JSON:
-            new_ctx = SchemaContext(
-                index=ctx.index,
-                seed=ctx.seed,
-                custom=ctx.custom,
-                builder=self,
-            )
-
-            sig = inspect.signature(orig_fn)
-            if len(sig.parameters) >= 2:
-                return orig_fn(item, new_ctx)
-            return orig_fn(item)
-
-        return wrapped_transformer
+        pass
 
     def create(self, **counts: int) -> dict[str, list[JSON]]:
         """Create all schemas with specified counts.
@@ -689,31 +595,4 @@ class SchemaBuilder:
         :param counts: Schema names and their counts.
         :return: Dictionary of schema names to generated data.
         """
-        result: dict[str, list[JSON]] = {}
-
-        for name, count in counts.items():
-            if name not in self._schemas:
-                raise ValueError(f"Schema '{name}' is not defined")
-
-            schema = self._schemas[name]
-
-            # Wrap transformers to inject builder context
-            temp_transformers = [
-                self._wrap_transformer(transformer)
-                for transformer in schema._transformers
-            ]
-
-            old_transformers = schema._transformers
-            schema._transformers = temp_transformers
-
-            old_iterations = schema.iterations
-            schema.iterations = count
-            data = schema.create()
-            schema.iterations = old_iterations
-
-            self._data[name] = data
-            result[name] = data
-
-            schema._transformers = old_transformers
-
-        return result
+        pass

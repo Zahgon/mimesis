@@ -10,4 +10,4 @@ def pytest_randomly_reseed(seed: int) -> None:
     It sets the global seed for every provider / field.
     You can still modify the seed with `.reseed()` calls if needed.
     """
-    random.global_seed = seed
+    pass

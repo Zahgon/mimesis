@@ -34,11 +34,7 @@ class BinaryFile(BaseProvider):
         *,
         file_type: AudioFile | CompressedFile | DocumentFile | ImageFile | VideoFile,
     ) -> bytes:
-        file_type = self.validate_enum(file_type, file_type.__class__)
-        file_path = DATADIR / "bin" / f"sample.{file_type}"
-
-        with open(file_path, "rb") as file:
-            return file.read()
+        pass
 
     def video(self, *, file_type: VideoFile = VideoFile.MP4) -> bytes:
         """Generates video file of given format and returns it as bytes.
@@ -48,7 +44,7 @@ class BinaryFile(BaseProvider):
         :param file_type: File extension.
         :return: File as a sequence of bytes.
         """
-        return self._read_file(file_type=file_type)
+        pass
 
     def audio(self, *, file_type: AudioFile = AudioFile.MP3) -> bytes:
         """Generates an audio file of given format and returns it as bytes.
@@ -58,7 +54,7 @@ class BinaryFile(BaseProvider):
         :param file_type: File extension.
         :return: File as a sequence of bytes.
         """
-        return self._read_file(file_type=file_type)
+        pass
 
     def document(self, *, file_type: DocumentFile = DocumentFile.PDF) -> bytes:
         """Generates a document of given format and returns it as bytes.
@@ -68,7 +64,7 @@ class BinaryFile(BaseProvider):
         :param file_type: File extension.
         :return: File as a sequence of bytes.
         """
-        return self._read_file(file_type=file_type)
+        pass
 
     def image(self, *, file_type: ImageFile = ImageFile.PNG) -> bytes:
         """Generates an image of given format and returns it as bytes.
@@ -78,7 +74,7 @@ class BinaryFile(BaseProvider):
         :param file_type: File extension.
         :return: File as a sequence of bytes.
         """
-        return self._read_file(file_type=file_type)
+        pass
 
     def compressed(self, *, file_type: CompressedFile = CompressedFile.ZIP) -> bytes:
         """Generates a compressed file of given format and returns it as bytes.
@@ -88,4 +84,4 @@ class BinaryFile(BaseProvider):
         :param file_type: File extension.
         :return: File as a sequence of bytes.
         """
-        return self._read_file(file_type=file_type)
+        pass

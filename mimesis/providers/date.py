@@ -60,22 +60,7 @@ class Datetime(BaseDataProvider):
             when ``date_start`` larger than ``date_end`` or when the given
             keywords for `datetime.timedelta` represent a non-positive timedelta.
         """
-        dt_objects = []
-
-        if not date_start and not date_end:
-            raise ValueError("You must pass date_start and date_end")
-
-        if date_end < date_start:
-            raise ValueError("date_start can not be larger than date_end")
-
-        if timedelta(**kwargs) <= timedelta():
-            raise ValueError("timedelta must be positive")
-
-        while date_start <= date_end:
-            date_start += timedelta(**kwargs)
-            dt_objects.append(date_start)
-
-        return dt_objects
+        pass
 
     def week_date(self, start: int = 2017, end: int = _CURRENT_YEAR) -> str:
         """Generates week number with year.
@@ -84,9 +69,7 @@ class Datetime(BaseDataProvider):
         :param end: Ending year.
         :return: Week number.
         """
-        year = self.year(start, end)
-        week = self.random.randint(1, 52)
-        return f"{year}-W{week}"
+        pass
 
     def day_of_week(self, abbr: bool = False) -> str:
         """Generates a random day of the week.
@@ -122,15 +105,14 @@ class Datetime(BaseDataProvider):
 
         :return: Century.
         """
-        return self.random.choice(ROMAN_NUMS)
+        pass
 
     def periodicity(self) -> str:
         """Generates a random periodicity string.
 
         :return: Periodicity.
         """
-        periodicity: list[str] = self._extract(["periodicity"])
-        return self.random.choice(periodicity)
+        pass
 
     def date(self, start: int = 2000, end: int = _CURRENT_YEAR) -> Date:
         """Generates a random date object.
@@ -153,12 +135,7 @@ class Datetime(BaseDataProvider):
         :param kwargs: Keyword arguments for :meth:`~.date()`
         :return: Formatted date.
         """
-        date_obj = self.date(**kwargs)
-
-        if not fmt:
-            fmt = self._extract(["formats", "date"])
-
-        return date_obj.strftime(fmt)
+        pass
 
     def time(self) -> Time:
         """Generates a random time object.
@@ -180,18 +157,14 @@ class Datetime(BaseDataProvider):
             accepted in the current locale.
         :return: String formatted time.
         """
-        time_obj = self.time()
-
-        if not fmt:
-            fmt = self._extract(["formats", "time"])
-        return time_obj.strftime(fmt)
+        pass
 
     def day_of_month(self) -> int:
         """Generates a random day of the month, from 1 to 31.
 
         :return: Random value from 1 to 31.
         """
-        return self.random.randint(1, 31)
+        pass
 
     def timezone(self, region: TimezoneRegion | None = None) -> str:
         """Generates a random timezone.
@@ -199,17 +172,14 @@ class Datetime(BaseDataProvider):
         :param region: Timezone region.
         :return: Timezone.
         """
-        region_name = self.validate_enum(region, TimezoneRegion)
-        return self.random.choice(
-            [tz for tz in TIMEZONES if tz.startswith(region_name)]
-        )
+        pass
 
     def gmt_offset(self) -> str:
         """Generates a random GMT offset value.
 
         :return: GMT Offset.
         """
-        return self.random.choice(GMT_OFFSETS)
+        pass
 
     def datetime(
         self,
@@ -224,17 +194,7 @@ class Datetime(BaseDataProvider):
         :param timezone: Set custom timezone (pytz required).
         :return: Datetime
         """
-        datetime_obj = datetime.combine(
-            date=self.date(start, end),
-            time=self.time(),
-        )
-        if timezone:
-            if not pytz:
-                raise ImportError("Timezones are supported only with pytz")
-            tz = pytz.timezone(timezone)
-            datetime_obj = tz.localize(datetime_obj)
-
-        return datetime_obj
+        pass
 
     def formatted_datetime(self, fmt: str = "", **kwargs: t.Any) -> str:
         """Generates datetime string in human-readable format.
@@ -243,14 +203,7 @@ class Datetime(BaseDataProvider):
         :param kwargs: Keyword arguments for :meth:`~.datetime()`
         :return: Formatted datetime string.
         """
-        dt_obj = self.datetime(**kwargs)
-
-        if not fmt:
-            date_fmt = self._extract(["formats", "date"])
-            time_fmt = self._extract(["formats", "time"])
-            fmt = f"{date_fmt} {time_fmt}"
-
-        return dt_obj.strftime(fmt)
+        pass
 
     def timestamp(
         self, fmt: TimestampFormat = TimestampFormat.POSIX, **kwargs: t.Any
@@ -279,15 +232,7 @@ class Datetime(BaseDataProvider):
         :param kwargs: Kwargs for :meth:`~.datetime()`.
         :return: Timestamp.
         """
-        self.validate_enum(fmt, TimestampFormat)
-        stamp = self.datetime(**kwargs)
-
-        if fmt == TimestampFormat.RFC_3339:
-            return stamp.strftime("%Y-%m-%dT%H:%M:%SZ")
-        elif fmt == TimestampFormat.ISO_8601:
-            return stamp.isoformat()
-        else:
-            return int(stamp.timestamp())
+        pass
 
     def duration(
         self,
@@ -310,11 +255,4 @@ class Datetime(BaseDataProvider):
         :param duration_unit: Duration unit.
         :return: Duration as timedelta.
         """
-        if min_duration > max_duration:
-            raise ValueError("min_duration must be less or equal to max_duration")
-
-        if not isinstance(min_duration, int) or not isinstance(max_duration, int):
-            raise TypeError("min_duration and max_duration must be integers")
-
-        unit = self.validate_enum(duration_unit, DurationUnit)
-        return timedelta(**{unit: self.random.randint(min_duration, max_duration)})
+        pass

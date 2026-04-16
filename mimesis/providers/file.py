@@ -22,9 +22,7 @@ class File(BaseProvider):
         :Example:
             .py
         """
-        key = self.validate_enum(item=file_type, enum=FileType)
-        extensions = EXTENSIONS[key]
-        return self.random.choice(extensions)
+        pass
 
     def mime_type(self, type_: MimeType | None = None) -> str:
         """Generates a random mime type.
@@ -32,9 +30,7 @@ class File(BaseProvider):
         :param type_: Enum object MimeType.
         :return: Mime type.
         """
-        key = self.validate_enum(item=type_, enum=MimeType)
-        types = MIME_TYPES[key]
-        return self.random.choice(types)
+        pass
 
     def size(self, minimum: int = 1, maximum: int = 100) -> str:
         """Generates a random file size as string.
@@ -46,9 +42,7 @@ class File(BaseProvider):
         :Example:
             56 kB
         """
-        num = self.random.randint(minimum, maximum)
-        unit = self.random.choice(["bytes", "kB", "MB", "GB", "TB"])
-        return f"{num} {unit}"
+        pass
 
     def file_name(self, file_type: FileType | None = None) -> str:
         """Generates a random file name with an extension.
@@ -59,6 +53,4 @@ class File(BaseProvider):
         :Example:
             legislative.txt
         """
-        ext = self.extension(file_type)
-        name = self.random.choice(FILENAMES)
-        return f"{name}{ext}"
+        pass

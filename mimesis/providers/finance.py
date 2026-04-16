@@ -36,10 +36,7 @@ class Finance(BaseDataProvider):
         :param abbr: Abbreviated company type.
         :return: Types of business entity.
         """
-        key = "abbr" if abbr else "title"
-
-        company_types: list[str] = self._extract(["company", "type", key])
-        return self.random.choice(company_types)
+        pass
 
     def currency_iso_code(self, allow_random: bool = False) -> str:
         """Returns a currency code for current locale.
@@ -58,29 +55,28 @@ class Finance(BaseDataProvider):
 
         :return: Bank name.
         """
-        banks: list[str] = self._extract(["banks"])
-        return self.random.choice(banks)
+        pass
 
     def cryptocurrency_iso_code(self) -> str:
         """Generates a random cryptocurrency ISO code.
 
         :return: Symbol of cryptocurrency.
         """
-        return self.random.choice(CRYPTOCURRENCY_ISO_CODES)
+        pass
 
     def currency_symbol(self) -> str:
         """Returns a currency symbol for current locale.
 
         :return: Currency symbol.
         """
-        return CURRENCY_SYMBOLS[self.locale]
+        pass
 
     def cryptocurrency_symbol(self) -> str:
         """Get a cryptocurrency symbol.
 
         :return: Symbol of cryptocurrency.
         """
-        return self.random.choice(CRYPTOCURRENCY_SYMBOLS)
+        pass
 
     def price(self, minimum: float = 500, maximum: float = 1500) -> float:
         """Generate a random price.
@@ -89,11 +85,7 @@ class Finance(BaseDataProvider):
         :param maximum: Maximum value of price.
         :return: Price.
         """
-        return self.random.uniform(
-            minimum,
-            maximum,
-            precision=2,
-        )
+        pass
 
     def price_in_btc(self, minimum: float = 0, maximum: float = 2) -> float:
         """Generates a random price in BTC.
@@ -102,11 +94,7 @@ class Finance(BaseDataProvider):
         :param maximum: Maximum value of price.
         :return: Price in BTC.
         """
-        return self.random.uniform(
-            minimum,
-            maximum,
-            precision=7,
-        )
+        pass
 
     def stock_ticker(self) -> str:
         """Generates a random stock ticker.
@@ -120,11 +108,11 @@ class Finance(BaseDataProvider):
 
         :return: Stock name.
         """
-        return self.random.choice(STOCK_NAMES)
+        pass
 
     def stock_exchange(self) -> str:
         """Generates a stock exchange name.
 
         :return: Returns exchange name.
         """
-        return self.random.choice(STOCK_EXCHANGES)
+        pass

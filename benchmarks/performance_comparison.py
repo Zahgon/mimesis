@@ -452,32 +452,10 @@ def benchmark_complex_operations() -> List[Dict[str, float]]:
     results = []
 
     def mimesis_user_profile():
-        return {
-            "name": mimesis_generic.person.full_name(),
-            "email": mimesis_generic.person.email(),
-            "username": mimesis_generic.person.username(),
-            "password": mimesis_generic.person.password(),
-            "phone": mimesis_generic.person.phone_number(),
-            "address": mimesis_generic.address.address(),
-            "city": mimesis_generic.address.city(),
-            "country": mimesis_generic.address.country(),
-            "birthdate": mimesis_generic.datetime.date(),
-            "company": mimesis_generic.finance.company(),
-        }
+        pass
 
     def faker_user_profile():
-        return {
-            "name": faker_generic.name(),
-            "email": faker_generic.email(),
-            "username": faker_generic.user_name(),
-            "password": faker_generic.password(),
-            "phone": faker_generic.phone_number(),
-            "address": faker_generic.address(),
-            "city": faker_generic.city(),
-            "country": faker_generic.country(),
-            "birthdate": faker_generic.date(),
-            "company": faker_generic.company(),
-        }
+        pass
 
     results.append(benchmark_provider(
         "complete_user_profile",
@@ -486,10 +464,10 @@ def benchmark_complex_operations() -> List[Dict[str, float]]:
     ))
 
     def mimesis_list_generation():
-        return [mimesis_generic.person.full_name() for _ in range(100)]
+        pass
 
     def faker_list_generation():
-        return [faker_generic.name() for _ in range(100)]
+        pass
 
     results.append(benchmark_provider(
         "generate_100_names",

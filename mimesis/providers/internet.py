@@ -84,7 +84,7 @@ class Internet(BaseProvider):
         :Example:
             application/json
         """
-        return self._file.mime_type(type_=mime_type)
+        pass
 
     def dsn(self, dsn_type: DSNType | None = None, **kwargs: t.Any) -> str:
         """Generates a random DSN (Data Source Name).
@@ -92,9 +92,7 @@ class Internet(BaseProvider):
         :param dsn_type: DSN type.
         :param kwargs: Additional keyword-arguments for hostname method.
         """
-        hostname = self.hostname(**kwargs)
-        scheme, port = self.validate_enum(dsn_type, DSNType)
-        return f"{scheme}://{hostname}:{port}"
+        pass
 
     def http_status_message(self) -> str:
         """Generates a random HTTP status message.
@@ -104,7 +102,7 @@ class Internet(BaseProvider):
         :Example:
             200 OK
         """
-        return self.random.choice(HTTP_STATUS_MSGS)
+        pass
 
     def http_status_code(self) -> int:
         """Generates a random HTTP status code.
@@ -114,7 +112,7 @@ class Internet(BaseProvider):
         :Example:
             200
         """
-        return self.random.choice(HTTP_STATUS_CODES)
+        pass
 
     def http_method(self) -> str:
         """Generates a random HTTP method.
@@ -124,7 +122,7 @@ class Internet(BaseProvider):
         :Example:
             POST
         """
-        return self.random.choice(HTTP_METHODS)
+        pass
 
     def ip_v4_object(self) -> IPv4Address:
         """Generates a random :py:class:`ipaddress.IPv4Address` object.
@@ -147,9 +145,7 @@ class Internet(BaseProvider):
         :Example:
             19.121.223.58:8000
         """
-        addr = self.ip_v4()
-        port = self.port(port_range)
-        return f"{addr}:{port}"
+        pass
 
     def ip_v4(self) -> str:
         """Generates a random IPv4 address as string.
@@ -192,10 +188,7 @@ class Internet(BaseProvider):
         :Example:
             192.168.1.0/24
         """
-        ip = self.ip_v4_object()
-        prefix_length = self.random.randint(0, 32)
-        network = IPv4Network(f"{ip}/{prefix_length}", strict=False)
-        return str(network)
+        pass
 
     def ip_v6_cidr(self) -> str:
         """Generates a random valid IPv6 CIDR notation.
@@ -208,10 +201,7 @@ class Internet(BaseProvider):
         :Example:
             2001:db8::/32
         """
-        ip = self.ip_v6_object()
-        prefix_length = self.random.randint(0, 128)
-        network = IPv6Network(f"{ip}/{prefix_length}", strict=False)
-        return str(network)
+        pass
 
     def cloud_region(self, separator: str = "-") -> str:
         """Generates a random cloud provider region identifier.
@@ -227,10 +217,7 @@ class Internet(BaseProvider):
             us-east-2
             ap-southeast-3
         """
-        prefix = self.random.choice(CLOUD_REGION_PREFIXES)
-        direction = self.random.choice(CLOUD_REGION_DIRECTIONS)
-        zone_number = self.random.randint(1, 5)
-        return f"{prefix}{separator}{direction}{separator}{zone_number}"
+        pass
 
     def asn(self) -> str:
         """Generates a random 4-byte ASN.
@@ -242,9 +229,7 @@ class Internet(BaseProvider):
         :Example:
             AS123456
         """
-        ranges = (1, 4_199_999_999)
-        number = self.random.randint(*ranges)
-        return f"AS{number}"
+        pass
 
     def mac_address(self) -> str:
         """Generates a random MAC address.
@@ -281,12 +266,7 @@ class Internet(BaseProvider):
         :param keywords: Sequence of search keywords.
         :return: URL of the image.
         """
-        if keywords is not None:
-            keywords_str = ",".join(keywords)
-        else:
-            keywords_str = ""
-
-        return f"https://source.unsplash.com/{width}x{height}?{keywords_str}"
+        pass
 
     def hostname(
         self,
@@ -348,18 +328,7 @@ class Internet(BaseProvider):
         :param query_params_count: Query params.
         :return: URI.
         """
-        directory = (
-            self._datetime.date(start=2010, end=self._datetime._CURRENT_YEAR)
-            .strftime("%Y-%m-%d")
-            .replace("-", "/")
-        )
-        url = self.url(scheme, None, tld_type, subdomains)
-        uri = f"{url}{directory}/{self.slug()}"
-
-        if query_params_count:
-            uri += f"?{self.query_string(query_params_count)}"
-
-        return uri
+        pass
 
     def query_string(self, length: int | None = None) -> str:
         """Generates an arbitrary query string of given length.
@@ -367,7 +336,7 @@ class Internet(BaseProvider):
         :param length: Length of query string.
         :return: Query string.
         """
-        return urllib.parse.urlencode(self.query_parameters(length))
+        pass
 
     def query_parameters(self, length: int | None = None) -> dict[str, str]:
         """Generates an arbitrary query parameters as a dict.
@@ -375,22 +344,7 @@ class Internet(BaseProvider):
         :param length: Length of query parameters dictionary (maximum is 32).
         :return: Dict of query parameters.
         """
-
-        def pick_unique_words(quantity: int = 5) -> list[str]:
-            words: set[str] = set()
-
-            while len(words) != quantity:
-                words.add(self._text.word())
-
-            return list(words)
-
-        if not length:
-            length = self.random.randint(1, 10)
-
-        if length > 32:
-            raise ValueError("Maximum allowed length of query parameters is 32.")
-
-        return dict(zip(pick_unique_words(length), self._text.words(length)))
+        pass
 
     def top_level_domain(self, tld_type: TLDType = TLDType.CCTLD) -> str:
         """Generates random top level domain.
@@ -441,7 +395,7 @@ class Internet(BaseProvider):
         :param kwargs: Keyword arguments to pass to :meth:`slug`.
         :return: Path.
         """
-        return self.slug(*args, **kwargs).replace("-", "/")
+        pass
 
     def slug(self, parts_count: int | None = None) -> str:
         """Generates a random slug of given parts count.
@@ -449,17 +403,7 @@ class Internet(BaseProvider):
         :param parts_count: Slug's parts count.
         :return: Slug.
         """
-
-        if not parts_count:
-            parts_count = self.random.randint(2, 12)
-
-        if parts_count > 12:
-            raise ValueError("Slug's parts count must be <= 12")
-
-        if parts_count < 2:
-            raise ValueError("Slug must contain more than 2 parts")
-
-        return "-".join(self._text.words(parts_count))
+        pass
 
     def public_dns(self) -> str:
         """Generates a random public DNS.
@@ -467,7 +411,7 @@ class Internet(BaseProvider):
         :Example:
             1.1.1.1
         """
-        return self.random.choice(PUBLIC_DNS)
+        pass
 
     def http_response_headers(self) -> dict[str, t.Any]:
         """Generates a random HTTP response headers.
@@ -494,40 +438,7 @@ class Internet(BaseProvider):
 
         :return: Response headers as dict.
         """
-        max_age = self.random.randint(0, 60 * 60 * 15)
-        cookie_attributes = [
-            "Secure",
-            "HttpOnly",
-            "SameSite=Lax",
-            "SameSite=Strict",
-            f"Max-Age={max_age}",
-            f"Domain={self.hostname()}",
-        ]
-        k, v = self._text.words(quantity=2)
-        cookie_attr = self.random.choice(cookie_attributes)
-        csrf_token = b64encode(self.random.randbytes(n=32)).decode()
-        cookie_value = f"csrftoken={csrf_token}; {k}={v}; {cookie_attr}"
-
-        headers = {
-            "Allow": "*",
-            "Age": max_age,
-            "Server": self.random.choice(HTTP_SERVERS),
-            "Content-Type": self._file.mime_type(),
-            "X-Request-ID": self.random.randbytes(16).hex(),
-            "Content-Language": self._code.locale_code(),
-            "Content-Location": self.path(parts_count=4),
-            "Set-Cookie": cookie_value,
-            "Upgrade-Insecure-Requests": 1,
-            "X-Content-Type-Options": "nosniff",
-            "X-XSS-Protection": 1,
-            "Connection": self.random.choice(["close", "keep-alive"]),
-            "X-Frame-Options": self.random.choice(["DENY", "SAMEORIGIN"]),
-            "Content-Encoding": self.random.choice(CONTENT_ENCODING_DIRECTIVES),
-            "Cross-Origin-Opener-Policy": self.random.choice(CORS_OPENER_POLICIES),
-            "Cross-Origin-Resource-Policy": self.random.choice(CORS_RESOURCE_POLICIES),
-            "Strict-Transport-Security": f"max-age={max_age}",
-        }
-        return headers
+        pass
 
     def http_request_headers(self) -> dict[str, t.Any]:
         """Generates a random HTTP request headers.
@@ -549,44 +460,7 @@ class Internet(BaseProvider):
 
         :return: Request headers as dict.
         """
-        k, v = self._text.words(quantity=2)
-        max_age = self.random.randint(0, 60 * 60 * 15)
-        token = b64encode(self.random.randbytes(64)).hex()
-        csrf_token = b64encode(self.random.randbytes(n=32)).decode()
-        headers = {
-            "Referer": self.uri(),
-            "Authorization": f"Bearer {token}",
-            "Cookie": f"csrftoken={csrf_token}; {k}={v}",
-            "User-Agent": self.user_agent(),
-            "X-CSRF-Token": b64encode(self.random.randbytes(32)).hex(),
-            "Content-Type": self._file.mime_type(),
-            "Content-Length": self.random.randint(0, 10000),
-            "Connection": self.random.choice(["close", "keep-alive"]),
-            "Cache-Control": self.random.choice(
-                [
-                    "no-cache",
-                    "no-store",
-                    "must-revalidate",
-                    "public",
-                    "private",
-                    f"max-age={max_age}",
-                ]
-            ),
-            "Accept": self.random.choice(
-                [
-                    "*/*",
-                    self._file.mime_type(),
-                ]
-            ),
-            "Host": self.hostname(),
-            "Accept-Language": self.random.choice(
-                [
-                    "*",
-                    self._code.locale_code(),
-                ]
-            ),
-        }
-        return headers
+        pass
 
     def special_ip_v4_object(self, purpose: IPv4Purpose | None = None) -> IPv4Address:
         """Generates a special purpose IPv4 address.
@@ -595,9 +469,7 @@ class Internet(BaseProvider):
         :return: IPv4 address.
         :raises NonEnumerableError: if purpose not in :class:`enums.IPv4Purpose`.
         """
-        ranges = self.validate_enum(purpose, IPv4Purpose)
-        number = self.random.randint(*ranges)
-        return IPv4Address(number)
+        pass
 
     def special_ip_v4(self, purpose: IPv4Purpose | None = None) -> str:
         """Generates a special purpose IPv4 address as string.
@@ -605,4 +477,4 @@ class Internet(BaseProvider):
         :param purpose: Enum object :class:`enums.IPv4Purpose`.
         :return: IPv4 address as string.
         """
-        return str(self.special_ip_v4_object(purpose))
+        pass

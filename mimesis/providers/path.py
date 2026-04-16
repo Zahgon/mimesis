@@ -51,7 +51,7 @@ class Path(BaseProvider):
         :Example:
             /
         """
-        return str(self._pathlib_home.parent)
+        pass
 
     def home(self) -> str:
         """Generates a home path.
@@ -61,7 +61,7 @@ class Path(BaseProvider):
         :Example:
             /home
         """
-        return str(self._pathlib_home)
+        pass
 
     def user(self) -> str:
         """Generates a random user.
@@ -71,9 +71,7 @@ class Path(BaseProvider):
         :Example:
             /home/oretha
         """
-        user = self.random.choice(USERNAMES)
-        user = user.capitalize() if self.platform.startswith("win") else user.lower()
-        return str(self._pathlib_home / user)
+        pass
 
     def users_folder(self) -> str:
         """Generates a random path to user's folders.
@@ -83,9 +81,7 @@ class Path(BaseProvider):
         :Example:
             /home/taneka/Pictures
         """
-        user = self.user()
-        folder = self.random.choice(FOLDERS)
-        return str(self._pathlib_home / user / folder)
+        pass
 
     def dev_dir(self) -> str:
         """Generates a random path to development directory.
@@ -95,10 +91,7 @@ class Path(BaseProvider):
         :Example:
             /home/sherrell/Development/Python
         """
-        user = self.user()
-        folder = self.random.choice(["Development", "Dev"])
-        stack = self.random.choice(PROGRAMMING_LANGS)
-        return str(self._pathlib_home / user / folder / stack)
+        pass
 
     def project_dir(self) -> str:
         """Generates a random path to project directory.
@@ -108,6 +101,4 @@ class Path(BaseProvider):
         :Example:
             /home/sherika/Development/Falcon/mercenary
         """
-        dev_dir = self.dev_dir()
-        project = self.random.choice(PROJECT_NAMES)
-        return str(self._pathlib_home / dev_dir / project)
+        pass

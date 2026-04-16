@@ -39,7 +39,7 @@ class ProviderRegistry:
 
         :return: Dictionary mapping provider names to classes
         """
-        return cls._providers.copy()
+        pass
 
     @classmethod
     def get(cls, name: str) -> type["BaseProvider"] | None:
@@ -114,13 +114,7 @@ class BaseProvider:
         :param seed: Seed for random.
             When set to `None` the current system time is used.
         """
-        self.seed = seed
-        if seed is MissingSeed:
-            # Remove casts after mypy will fix this inference:
-            if _random.global_seed is not MissingSeed:
-                self.random.seed(t.cast(t.Any, _random.global_seed))
-        else:
-            self.random.seed(t.cast(t.Any, seed))
+        pass
 
     def validate_enum(self, item: t.Any, enum: t.Any) -> t.Any:
         """Validates various enum objects that are used as arguments for methods.
@@ -148,10 +142,7 @@ class BaseProvider:
         :raises FileNotFoundError: If the file was not found.
         :return: JSON data.
         """
-        with open(DATADIR.joinpath("global", file_name)) as f:
-            data = json.load(f)
-
-        return data
+        pass
 
     def _has_seed(self) -> bool:
         """Internal API to check if seed is set."""
@@ -195,9 +186,7 @@ class BaseDataProvider(BaseProvider):
         :raises UnsupportedLocale: When locale not supported.
         :return: Nothing.
         """
-
-        locale_obj = validate_locale(locale)
-        self.locale = locale_obj.value
+        pass
 
     def _extract(self, keys: list[str], default: t.Any = None) -> t.Any:
         """Extracts nested values from JSON file by list of keys.
@@ -220,12 +209,7 @@ class BaseDataProvider(BaseProvider):
         :param other: Dict to update from.
         :return: Updated dict.
         """
-        for k, v in other.items():
-            if isinstance(v, dict):
-                initial[k] = self._update_dict(initial.get(k, {}), v)
-            else:
-                initial[k] = other[k]
-        return initial
+        pass
 
     def _load_dataset(self) -> None:
         """Loads the content from the JSON dataset.
@@ -233,26 +217,7 @@ class BaseDataProvider(BaseProvider):
         :return: The content of the file.
         :raises UnsupportedLocale: Raises if locale is unsupported.
         """
-        locale = self.locale
-        datafile = getattr(self.Meta, "datafile", "")
-        datadir = getattr(self.Meta, "datadir", DATADIR)
-
-        if not datafile:
-            return None
-
-        def read_file(locale_name: str) -> t.Any:
-            file_path = datadir / locale_name / datafile
-            with open(file_path, encoding="utf8") as f:
-                return json.load(f)
-
-        master_locale = locale.split(LOCALE_SEP).pop(0)
-
-        data = read_file(master_locale)
-
-        if LOCALE_SEP in locale:
-            data = self._update_dict(data, read_file(locale))
-
-        self._dataset = data
+        pass
 
     def update_dataset(self, data: JSON) -> None:
         """Updates dataset merging a given dict into default data.
@@ -260,10 +225,7 @@ class BaseDataProvider(BaseProvider):
         This method may be useful when you need to override data
         for a given key in JSON file.
         """
-        if not isinstance(data, dict):
-            raise TypeError("The data must be a dict.")
-
-        self._dataset |= data
+        pass
 
     def get_current_locale(self) -> str:
         """Returns current locale.
@@ -273,8 +235,7 @@ class BaseDataProvider(BaseProvider):
 
         :return: Current locale.
         """
-        # noinspection PyTypeChecker
-        return self.locale
+        pass
 
     def _override_locale(self, locale: Locale = Locale.DEFAULT) -> None:
         """Overrides the current locale with passed and pull data for the new locale.
@@ -282,8 +243,7 @@ class BaseDataProvider(BaseProvider):
         :param locale: Locale
         :return: Nothing.
         """
-        self._setup_locale(locale)
-        self._load_dataset()
+        pass
 
     @contextlib.contextmanager
     def override_locale(
@@ -298,15 +258,7 @@ class BaseDataProvider(BaseProvider):
         :param locale: Locale.
         :return: Provider with overridden locale.
         """
-        try:
-            origin_locale = Locale(self.locale)
-            self._override_locale(locale)
-            try:
-                yield self
-            finally:
-                self._override_locale(origin_locale)
-        except AttributeError:
-            raise ValueError(f"«{self.__class__.__name__}» has not locale dependent")
+        pass
 
     def __str__(self) -> str:
         """Human-readable representation of locale."""

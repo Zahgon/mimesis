@@ -22,7 +22,7 @@ class Science(BaseProvider):
         :Example:
             AGUGACACAA
         """
-        return self.random._generate_string("UCGA", length)
+        pass
 
     def dna_sequence(self, length: int = 10) -> str:
         """Generates a random DNA sequence.
@@ -33,7 +33,7 @@ class Science(BaseProvider):
         :Example:
             GCTTTAGACC
         """
-        return self.random._generate_string("TCGA", length)
+        pass
 
     def measure_unit(
         self,
@@ -46,14 +46,7 @@ class Science(BaseProvider):
         :param symbol: Return only symbol
         :return: Unit.
         """
-        result: tuple[str, str] = self.validate_enum(
-            item=name,
-            enum=MeasureUnit,
-        )
-
-        if symbol:
-            return result[1]
-        return result[0]
+        pass
 
     def metric_prefix(
         self, sign: MetricPrefixSign | None = None, symbol: bool = False
@@ -68,7 +61,4 @@ class Science(BaseProvider):
         :Example:
             mega
         """
-        prefixes = SI_PREFIXES_SYM if symbol else SI_PREFIXES
-
-        key = self.validate_enum(item=sign, enum=MetricPrefixSign)
-        return self.random.choice(prefixes[key])
+        pass

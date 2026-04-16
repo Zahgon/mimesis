@@ -84,15 +84,7 @@ class Generic(BaseProvider):
         :param seed: Seed for random.
         :return: None.
         """
-        # Make sure to reseed the random generator on Generic itself.
-        super().reseed(seed)
-
-        for attr in self.__dir__():
-            try:
-                provider = getattr(self, attr)
-                provider.reseed(seed)
-            except AttributeError:
-                continue
+        pass
 
     def add_provider(self, cls: t.Type[BaseProvider], **kwargs: t.Any) -> None:
         """Adds a custom provider to a Generic() object.
@@ -103,27 +95,7 @@ class Generic(BaseProvider):
             class or is not a subclass of BaseProvider.
         :return: Absolutely none.
         """
-
-        if inspect.isclass(cls):
-            if not issubclass(cls, BaseProvider):
-                raise TypeError(
-                    "The provider must be a "
-                    "subclass of mimesis.providers.BaseProvider"
-                )
-            try:
-                name = cls.Meta.name
-            except AttributeError:
-                name = cls.__name__.lower()
-
-            # Enforce the same seed is used across all providers.
-            kwargs.pop("seed", None)
-
-            instance = cls(seed=self.seed, **kwargs)
-            if isinstance(instance, Generic):
-                raise TypeError("Cannot add Generic instance to itself.")
-            setattr(self, name, instance)
-        else:
-            raise TypeError("The provider must be a class")
+        pass
 
     def add_providers(self, *providers: t.Type[BaseProvider]) -> None:
         """Adds multiple custom providers to a Generic() object.
@@ -147,8 +119,7 @@ class Generic(BaseProvider):
         :param providers: Custom providers.
         :return: None
         """
-        for provider in providers:
-            self.add_provider(provider)
+        pass
 
     def __iadd__(self, other: t.Type[BaseProvider]) -> "Generic":
         """Adds a custom provider to a Generic() object.
